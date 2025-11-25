@@ -1,0 +1,94 @@
+ERROR - 2025-11-20 20:59:26 --> mysqli_sql_exception: MySQL server has gone away in C:\xampp\htdocs\ProjetoImobiliaria\system\Database\MySQLi\Connection.php:327
+Stack trace:
+#0 C:\xampp\htdocs\ProjetoImobiliaria\system\Database\MySQLi\Connection.php(327): mysqli->query('SELECT `imoveis...', 0)
+#1 C:\xampp\htdocs\ProjetoImobiliaria\system\Database\BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `imoveis...')
+#2 C:\xampp\htdocs\ProjetoImobiliaria\system\Database\BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `imoveis...')
+#3 C:\xampp\htdocs\ProjetoImobiliaria\system\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `imoveis...', Array, false)
+#4 C:\xampp\htdocs\ProjetoImobiliaria\system\Model.php(925): CodeIgniter\Database\BaseBuilder->get()
+#5 C:\xampp\htdocs\ProjetoImobiliaria\app\Controllers\ImoveisPublico.php(29): CodeIgniter\Model->__call('get', Array)
+#6 C:\xampp\htdocs\ProjetoImobiliaria\system\CodeIgniter.php(933): App\Controllers\ImoveisPublico->show('16')
+#7 C:\xampp\htdocs\ProjetoImobiliaria\system\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\ImoveisPublico))
+#8 C:\xampp\htdocs\ProjetoImobiliaria\system\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#9 C:\xampp\htdocs\ProjetoImobiliaria\system\Boot.php(363): CodeIgniter\CodeIgniter->run()
+#10 C:\xampp\htdocs\ProjetoImobiliaria\system\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#11 C:\xampp\htdocs\ProjetoImobiliaria\public\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#12 {main}
+CRITICAL - 2025-11-20 20:59:27 --> CodeIgniter\Database\Exceptions\DatabaseException: MySQL server has gone away
+[Method: GET, Route: imovel/16]
+in SYSTEMPATH\Database\BaseConnection.php on line 684.
+ 1 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `imoveis`.*, `tipos_imoveis`.`nome` AS `tipo_nome`, `bairros`.`nome` AS `bairro_nome`, `bairros`.`cidade` AS `bairro_cidade`, `bairros`.`estado` AS `bairro_estado`, `usuarios`.`nome` AS `usuario_nome`, `usuarios`.`email` AS `usuario_email`
+FROM `imoveis`
+LEFT JOIN `tipos_imoveis` ON `tipos_imoveis`.`id` = `imoveis`.`tipo_imovel_id`
+LEFT JOIN `bairros` ON `bairros`.`id` = `imoveis`.`bairro_id`
+LEFT JOIN `usuarios` ON `usuarios`.`id` = `imoveis`.`usuario_id`
+WHERE `imoveis`.`id` = :imoveis.id:', [...], false)
+ 2 SYSTEMPATH\Model.php(925): CodeIgniter\Database\BaseBuilder->get()
+ 3 APPPATH\Controllers\ImoveisPublico.php(29): CodeIgniter\Model->__call('get', [])
+ 4 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\ImoveisPublico->show('16')
+ 5 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\ImoveisPublico))
+ 6 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2025-11-20 20:59:27 --> [Caused by] CodeIgniter\Database\Exceptions\DatabaseException: MySQL server has gone away
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 332.
+ 1 SYSTEMPATH\Database\BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `imoveis`.*, `tipos_imoveis`.`nome` AS `tipo_nome`, `bairros`.`nome` AS `bairro_nome`, `bairros`.`cidade` AS `bairro_cidade`, `bairros`.`estado` AS `bairro_estado`, `usuarios`.`nome` AS `usuario_nome`, `usuarios`.`email` AS `usuario_email`
+FROM `imoveis`
+LEFT JOIN `tipos_imoveis` ON `tipos_imoveis`.`id` = `imoveis`.`tipo_imovel_id`
+LEFT JOIN `bairros` ON `bairros`.`id` = `imoveis`.`bairro_id`
+LEFT JOIN `usuarios` ON `usuarios`.`id` = `imoveis`.`usuario_id`
+WHERE `imoveis`.`id` = 16')
+ 2 SYSTEMPATH\Database\BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `imoveis`.*, `tipos_imoveis`.`nome` AS `tipo_nome`, `bairros`.`nome` AS `bairro_nome`, `bairros`.`cidade` AS `bairro_cidade`, `bairros`.`estado` AS `bairro_estado`, `usuarios`.`nome` AS `usuario_nome`, `usuarios`.`email` AS `usuario_email`
+FROM `imoveis`
+LEFT JOIN `tipos_imoveis` ON `tipos_imoveis`.`id` = `imoveis`.`tipo_imovel_id`
+LEFT JOIN `bairros` ON `bairros`.`id` = `imoveis`.`bairro_id`
+LEFT JOIN `usuarios` ON `usuarios`.`id` = `imoveis`.`usuario_id`
+WHERE `imoveis`.`id` = 16')
+ 3 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `imoveis`.*, `tipos_imoveis`.`nome` AS `tipo_nome`, `bairros`.`nome` AS `bairro_nome`, `bairros`.`cidade` AS `bairro_cidade`, `bairros`.`estado` AS `bairro_estado`, `usuarios`.`nome` AS `usuario_nome`, `usuarios`.`email` AS `usuario_email`
+FROM `imoveis`
+LEFT JOIN `tipos_imoveis` ON `tipos_imoveis`.`id` = `imoveis`.`tipo_imovel_id`
+LEFT JOIN `bairros` ON `bairros`.`id` = `imoveis`.`bairro_id`
+LEFT JOIN `usuarios` ON `usuarios`.`id` = `imoveis`.`usuario_id`
+WHERE `imoveis`.`id` = :imoveis.id:', [...], false)
+ 4 SYSTEMPATH\Model.php(925): CodeIgniter\Database\BaseBuilder->get()
+ 5 APPPATH\Controllers\ImoveisPublico.php(29): CodeIgniter\Model->__call('get', [])
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\ImoveisPublico->show('16')
+ 7 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\ImoveisPublico))
+ 8 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2025-11-20 20:59:27 --> [Caused by] mysqli_sql_exception: MySQL server has gone away
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 327.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(327): mysqli->query('SELECT `imoveis`.*, `tipos_imoveis`.`nome` AS `tipo_nome`, `bairros`.`nome` AS `bairro_nome`, `bairros`.`cidade` AS `bairro_cidade`, `bairros`.`estado` AS `bairro_estado`, `usuarios`.`nome` AS `usuario_nome`, `usuarios`.`email` AS `usuario_email`
+FROM `imoveis`
+LEFT JOIN `tipos_imoveis` ON `tipos_imoveis`.`id` = `imoveis`.`tipo_imovel_id`
+LEFT JOIN `bairros` ON `bairros`.`id` = `imoveis`.`bairro_id`
+LEFT JOIN `usuarios` ON `usuarios`.`id` = `imoveis`.`usuario_id`
+WHERE `imoveis`.`id` = 16', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `imoveis`.*, `tipos_imoveis`.`nome` AS `tipo_nome`, `bairros`.`nome` AS `bairro_nome`, `bairros`.`cidade` AS `bairro_cidade`, `bairros`.`estado` AS `bairro_estado`, `usuarios`.`nome` AS `usuario_nome`, `usuarios`.`email` AS `usuario_email`
+FROM `imoveis`
+LEFT JOIN `tipos_imoveis` ON `tipos_imoveis`.`id` = `imoveis`.`tipo_imovel_id`
+LEFT JOIN `bairros` ON `bairros`.`id` = `imoveis`.`bairro_id`
+LEFT JOIN `usuarios` ON `usuarios`.`id` = `imoveis`.`usuario_id`
+WHERE `imoveis`.`id` = 16')
+ 3 SYSTEMPATH\Database\BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `imoveis`.*, `tipos_imoveis`.`nome` AS `tipo_nome`, `bairros`.`nome` AS `bairro_nome`, `bairros`.`cidade` AS `bairro_cidade`, `bairros`.`estado` AS `bairro_estado`, `usuarios`.`nome` AS `usuario_nome`, `usuarios`.`email` AS `usuario_email`
+FROM `imoveis`
+LEFT JOIN `tipos_imoveis` ON `tipos_imoveis`.`id` = `imoveis`.`tipo_imovel_id`
+LEFT JOIN `bairros` ON `bairros`.`id` = `imoveis`.`bairro_id`
+LEFT JOIN `usuarios` ON `usuarios`.`id` = `imoveis`.`usuario_id`
+WHERE `imoveis`.`id` = 16')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `imoveis`.*, `tipos_imoveis`.`nome` AS `tipo_nome`, `bairros`.`nome` AS `bairro_nome`, `bairros`.`cidade` AS `bairro_cidade`, `bairros`.`estado` AS `bairro_estado`, `usuarios`.`nome` AS `usuario_nome`, `usuarios`.`email` AS `usuario_email`
+FROM `imoveis`
+LEFT JOIN `tipos_imoveis` ON `tipos_imoveis`.`id` = `imoveis`.`tipo_imovel_id`
+LEFT JOIN `bairros` ON `bairros`.`id` = `imoveis`.`bairro_id`
+LEFT JOIN `usuarios` ON `usuarios`.`id` = `imoveis`.`usuario_id`
+WHERE `imoveis`.`id` = :imoveis.id:', [...], false)
+ 5 SYSTEMPATH\Model.php(925): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Controllers\ImoveisPublico.php(29): CodeIgniter\Model->__call('get', [])
+ 7 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\ImoveisPublico->show('16')
+ 8 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\ImoveisPublico))
+ 9 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
